@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAAS HR Consultancy – Making HR Easy in the Gulf</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════
+       DESIGN TOKENS & RESET
+    ═══════════════════════════════════════ */
+    :root {
+      --navy:      #0B1120;
+      --navy-mid:  #131D30;
+      --navy-soft: #1C2B45;
+      --gold:      #C9973A;
+      --gold-light:#E5B85A;
+      --gold-pale: #F5E6C8;
+      --blue:      #2563EB;
+      --blue-light:#3B82F6;
+      --blue-pale: #EFF6FF;
+      --red:       #DC2626;
+      --white:     #FFFFFF;
+      --gray-50:   #F8FAFC;
+      --gray-100:  #F1F5F9;
+      --gray-200:  #E2E8F0;
+      --gray-400:  #94A3B8;
+      --gray-600:  #475569;
+      --gray-800:  #1E293B;
+      --radius-sm: 6px;
+      --radius:    12px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+      --shadow:    0 4px 20px rgba(0,0,0,.10);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ═══════════════════════════════════════
+       UTILITY
+    ═══════════════════════════════════════ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-alt { background: var(--gray-50); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold-pale); color: var(--gold);
+      font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px;
+      border: 1px solid rgba(201,151,58,.25);
+    }
+    .section-title {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800; line-height: 1.2;
+      color: var(--navy);
+    }
+    .section-sub {
+      font-size: 17px; color: var(--gray-600);
+      max-width: 580px; line-height: 1.7;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold); color: var(--white);
+      font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600;
+      padding: 14px 28px; border-radius: var(--radius-sm);
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 14px rgba(201,151,58,.35);
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(201,151,58,.45); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--navy);
+      font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600;
+      padding: 13px 28px; border-radius: var(--radius-sm);
+      border: 2px solid var(--gray-200);
+      transition: border-color .2s, color .2s, transform .15s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════════════
+       TOPBAR
+    ═══════════════════════════════════════ */
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      font-size: 13px;
+      padding: 8px 24px;
+      letter-spacing: .02em;
+    }
+    .topbar span { color: var(--gold-light); font-weight: 600; }
+
+    /* ═══════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════ */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      transition: box-shadow .3s;
+    }
+    .navbar.scrolled { box-shadow: var(--shadow); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 32px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 800;
+      color: var(--navy);
+    }
+    .nav-logo .logo-icon {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .nav-logo .logo-gold { color: var(--gold); }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px; flex: 1; justify-content: center;
+    }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 14px; font-weight: 500; color: var(--gray-600);
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      transition: color .2s, background .2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--navy); background: var(--gray-100); }
+    .nav-link svg { width: 14px; height: 14px; transition: transform .2s; }
+    .nav-item:hover .nav-link svg { transform: rotate(180deg); }
+
+    /* Dropdown */
+    .dropdown {
+      position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius); box-shadow: var(--shadow-lg);
+      padding: 20px; width: 680px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(10px);
+      transition: opacity .2s, transform .2s;
+    }
+    .nav-item:hover .dropdown { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
+    .dd-item {
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 12px 14px; border-radius: var(--radius-sm);
+      transition: background .2s;
+    }
+    .dd-item:hover { background: var(--gray-50); }
+    .dd-item strong { font-size: 14px; font-weight: 600; color: var(--navy); }
+    .dd-item span { font-size: 12px; color: var(--gray-400); }
+
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: .3s; }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    .hero {
+      background: var(--navy);
+      padding: 100px 0 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 70% 40%, rgba(37,99,235,.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 50% at 10% 80%, rgba(201,151,58,.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+    .hero-left { padding-bottom: 80px; }
+    .hero-badge { margin-bottom: 24px; }
+    .hero-title {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 800; line-height: 1.12;
+      color: var(--white); margin-bottom: 20px;
+    }
+    .hero-title .accent { color: var(--gold); }
+    .hero-sub {
+      font-size: 18px; color: rgba(255,255,255,.65);
+      line-height: 1.7; margin-bottom: 36px; max-width: 480px;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 52px;
+      padding-top: 32px; border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .hero-stat strong {
+      display: block; font-family: 'Sora', sans-serif;
+      font-size: 28px; font-weight: 800; color: var(--gold);
+    }
+    .hero-stat span { font-size: 13px; color: rgba(255,255,255,.5); letter-spacing: .03em; }
+
+    /* Hero card visual */
+    .hero-right { position: relative; display: flex; align-items: flex-end; }
+    .hero-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 28px 28px 0;
+      width: 100%;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+    }
+    .hch-dots { display: flex; gap: 6px; }
+    .hch-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .hch-dots .d1 { background: #FF5F57; }
+    .hch-dots .d2 { background: #FEBC2E; }
+    .hch-dots .d3 { background: #28C840; }
+    .hch-title { font-size: 13px; color: rgba(255,255,255,.4); margin-left: auto; font-family: 'Sora', sans-serif; }
+
+    .dashboard-preview {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 16px;
+    }
+    .dp-stat {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-sm); padding: 14px;
+    }
+    .dp-stat .label { font-size: 11px; color: rgba(255,255,255,.4); margin-bottom: 6px; letter-spacing: .04em; text-transform: uppercase; }
+    .dp-stat .value { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); }
+    .dp-stat .change { font-size: 11px; color: #22C55E; margin-top: 3px; }
+    .dp-stat .change.neg { color: var(--red); }
+
+    .dp-bar-section { margin-bottom: 16px; }
+    .dp-bar-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,.4); margin-bottom: 6px; }
+    .dp-bar-track { height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; }
+    .dp-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--blue), var(--gold)); }
+
+    .dp-modules { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .dp-mod {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-sm); padding: 12px 8px; text-align: center;
+      font-size: 20px;
+    }
+    .dp-mod p { font-size: 10px; color: rgba(255,255,255,.35); margin-top: 4px; }
+
+    /* ═══════════════════════════════════════
+       LOGOS / TRUSTED BY
+    ═══════════════════════════════════════ */
+    .trust { padding: 32px 0; border-bottom: 1px solid var(--gray-200); }
+    .trust-label { text-align: center; font-size: 13px; font-weight: 500; color: var(--gray-400); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; }
+    .trust-logos {
+      display: flex; align-items: center; justify-content: center;
+      gap: 48px; flex-wrap: wrap;
+    }
+    .trust-logo {
+      font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700;
+      color: var(--gray-200); letter-spacing: -.02em;
+      transition: color .2s;
+    }
+    .trust-logo:hover { color: var(--gold); }
+
+    /* ═══════════════════════════════════════
+       FEATURES / MODULES
+    ═══════════════════════════════════════ */
+    .features-header { text-align: center; margin-bottom: 64px; }
+    .features-header .section-sub { margin: 16px auto 0; }
+
+    .modules-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .module-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius); padding: 28px;
+      transition: box-shadow .2s, border-color .2s, transform .2s;
+      position: relative; overflow: hidden;
+    }
+    .module-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--blue));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .module-card:hover { box-shadow: var(--shadow); border-color: transparent; transform: translateY(-4px); }
+    .module-card:hover::before { transform: scaleX(1); }
+    .module-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 16px;
+    }
+    .module-card h3 { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .module-card p { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+    /* ═══════════════════════════════════════
+       WHY CHOOSE US
+    ═══════════════════════════════════════ */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-visual {
+      background: var(--navy); border-radius: var(--radius-lg);
+      padding: 36px; position: relative; overflow: hidden;
+    }
+    .why-visual::after {
+      content: ''; position: absolute; bottom: -30px; right: -30px;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: rgba(201,151,58,.12);
+    }
+    .why-visual-title { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.4); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; }
+    .checklist-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px; border-radius: var(--radius-sm);
+      margin-bottom: 8px; background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .checklist-item .ci-icon {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .checklist-item .ci-text strong { display: block; font-size: 14px; color: var(--white); font-weight: 600; }
+    .checklist-item .ci-text span { font-size: 12px; color: rgba(255,255,255,.4); }
+
+    .why-content { }
+    .why-content .badge { margin-bottom: 20px; }
+    .why-content .section-title { margin-bottom: 20px; }
+    .why-content .section-sub { margin-bottom: 36px; }
+    .why-points { display: flex; flex-direction: column; gap: 20px; }
+    .why-point { display: flex; gap: 16px; }
+    .wp-num {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--navy); color: var(--gold);
+      font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 800;
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    }
+    .wp-text strong { display: block; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .wp-text p { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+    /* ═══════════════════════════════════════
+       PRICING
+    ═══════════════════════════════════════ */
+    .pricing-header { text-align: center; margin-bottom: 64px; }
+    .pricing-header .section-sub { margin: 16px auto 0; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; align-items: start; }
+    .pricing-card {
+      background: var(--white); border: 2px solid var(--gray-200);
+      border-radius: var(--radius-lg); padding: 36px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .pricing-card.featured {
+      background: var(--navy); border-color: var(--navy);
+      position: relative;
+    }
+    .pricing-card.featured * { color: rgba(255,255,255,.75); }
+    .pricing-card.featured h3, .pricing-card.featured .price, .pricing-card.featured .price-period { color: var(--white) !important; }
+    .plan-badge {
+      display: inline-block; background: var(--gold); color: var(--white) !important;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 100px;
+      font-family: 'Sora', sans-serif; letter-spacing: .05em;
+      margin-bottom: 16px; text-transform: uppercase;
+    }
+    .pricing-card h3 { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .pricing-card .plan-desc { font-size: 14px; color: var(--gray-400); margin-bottom: 24px; }
+    .price { display: flex; align-items: baseline; gap: 4px; }
+    .price .currency { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 600; color: var(--navy); }
+    .price .amount { font-family: 'Sora', sans-serif; font-size: 44px; font-weight: 800; color: var(--navy); line-height: 1; }
+    .price .price-period { font-size: 14px; color: var(--gray-400); }
+    .price-note { font-size: 12px; color: var(--gray-400); margin-bottom: 28px; margin-top: 4px; }
+    .plan-divider { height: 1px; background: var(--gray-200); margin-bottom: 24px; }
+    .pricing-card.featured .plan-divider { background: rgba(255,255,255,.1); }
+    .plan-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .pf-item { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+    .pf-item .check { width: 18px; height: 18px; border-radius: 50%; background: #DCFCE7; color: #16A34A; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
+    .pricing-card.featured .pf-item .check { background: rgba(34,197,94,.15); color: #4ADE80; }
+    .pricing-card .btn-primary { width: 100%; justify-content: center; }
+    .pricing-card .btn-outline { width: 100%; justify-content: center; }
+
+    /* ═══════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════ */
+    .testi-header { text-align: center; margin-bottom: 56px; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .testi-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius); padding: 28px;
+      transition: box-shadow .2s;
+    }
+    .testi-card:hover { box-shadow: var(--shadow); }
+    .testi-stars { display: flex; gap: 3px; color: var(--gold); font-size: 14px; margin-bottom: 14px; }
+    .testi-card blockquote { font-size: 15px; line-height: 1.7; color: var(--gray-600); margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; color: var(--gold);
+    }
+    .testi-author strong { display: block; font-size: 14px; font-weight: 600; color: var(--navy); }
+    .testi-author span { font-size: 12px; color: var(--gray-400); }
+
+    /* ═══════════════════════════════════════
+       CONTACT / CTA
+    ═══════════════════════════════════════ */
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    .contact-info .badge { margin-bottom: 20px; }
+    .contact-info .section-title { margin-bottom: 16px; }
+    .contact-info .section-sub { margin-bottom: 36px; }
+    .contact-details { display: flex; flex-direction: column; gap: 18px; }
+    .cd-item { display: flex; gap: 14px; align-items: flex-start; }
+    .cd-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--gold-pale); color: var(--gold);
+      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+    }
+    .cd-item strong { display: block; font-size: 14px; font-weight: 600; color: var(--navy); }
+    .cd-item p { font-size: 14px; color: var(--gray-600); margin-top: 2px; }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg); padding: 40px;
+      box-shadow: var(--shadow);
+    }
+    .form-title { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-800); margin-bottom: 6px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--gray-800);
+      background: var(--white); transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,151,58,.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; justify-content: center; font-size: 16px; }
+    .form-success {
+      display: none; text-align: center; padding: 20px;
+      background: #F0FDF4; border-radius: var(--radius-sm);
+      color: #166534; font-weight: 600; margin-top: 12px;
+    }
+
+    /* ═══════════════════════════════════════
+       CTA BANNER
+    ═══════════════════════════════════════ */
+    .cta-banner {
+      background: var(--navy); padding: 80px 0; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,151,58,.12) 0%, transparent 70%);
+    }
+    .cta-banner h2 {
+      font-family: 'Sora', sans-serif; font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800; color: var(--white); margin-bottom: 14px; position: relative;
+    }
+    .cta-banner p { font-size: 17px; color: rgba(255,255,255,.6); margin-bottom: 36px; position: relative; }
+    .cta-banner .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--navy);
+      font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700;
+      padding: 14px 28px; border-radius: var(--radius-sm);
+      transition: transform .15s, box-shadow .2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,.2); }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.6);
+      padding: 60px 0 0;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .footer-brand .nav-logo { margin-bottom: 14px; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; max-width: 260px; }
+    .footer-col h4 { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 16px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 14px; color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 13px; }
+    .footer-bottom a { color: var(--gold); }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; transition: background .2s, border-color .2s;
+    }
+    .social-link:hover { background: rgba(201,151,58,.15); border-color: var(--gold); }
+
+    /* ═══════════════════════════════════════
+       MOBILE NAV
+    ═══════════════════════════════════════ */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: var(--white); padding: 24px;
+      overflow-y: auto;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .mobile-menu-header .close { font-size: 24px; color: var(--navy); }
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 32px; }
+    .mobile-nav-link { display: block; padding: 14px 16px; font-size: 16px; font-weight: 500; color: var(--navy); border-radius: var(--radius-sm); transition: background .2s; }
+    .mobile-nav-link:hover { background: var(--gray-100); }
+    .mobile-modules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .mobile-module { padding: 12px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); }
+    .mobile-module strong { display: block; font-size: 13px; font-weight: 600; color: var(--navy); }
+    .mobile-module span { font-size: 11px; color: var(--gray-400); }
+
+    /* ═══════════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate { animation: fadeUp .6s ease both; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .2s; }
+    .delay-3 { animation-delay: .3s; }
+    .delay-4 { animation-delay: .4s; }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .modules-grid { grid-template-columns: repeat(2,1fr); }
+      .why-grid { grid-template-columns: 1fr; gap: 40px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .testi-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .section { padding: 64px 0; }
+      .hero { padding: 64px 0 0; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .form-row { grid-template-columns: 1fr; }
+      .modules-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .trust-logos { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    🇦🇪 Trusted HR partner for Gulf & UAE businesses — <span>Book a free consultation today</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <div class="logo-icon">🏢</div>
+          <span>MAAS <span class="logo-gold">HR</span></span>
+        </a>
+
+        <ul class="nav-links">
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              HR Platform
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="dropdown">
+              <a href="#modules" class="dd-item"><strong>Human Resources (Core HR)</strong><span>HR platform for people operations</span></a>
+              <a href="#modules" class="dd-item"><strong>Learning Management System</strong><span>Learning courses, exam & certificates</span></a>
+              <a href="#modules" class="dd-item"><strong>Payroll Management</strong><span>Employee pay, benefit and taxes</span></a>
+              <a href="#modules" class="dd-item"><strong>Travel Management</strong><span>Official travel, advances and settlement</span></a>
+              <a href="#modules" class="dd-item"><strong>Leave and Time</strong><span>Leave, time and attendance module</span></a>
+              <a href="#modules" class="dd-item"><strong>Project and Timesheet</strong><span>Work time and project reporting</span></a>
+              <a href="#modules" class="dd-item"><strong>Performance Management</strong><span>Employee performance review system</span></a>
+              <a href="#modules" class="dd-item"><strong>Tasks Management</strong><span>Task planning and tracking for the team</span></a>
+              <a href="#modules" class="dd-item"><strong>Goals and KPIs</strong><span>Goals and target tracking system</span></a>
+              <a href="#modules" class="dd-item"><strong>Employee Engagement</strong><span>1-on-1, appreciation and feedback</span></a>
+              <a href="#modules" class="dd-item"><strong>Shift Schedule</strong><span>Shift planning and roster</span></a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="#why" class="nav-link">Why MAAS HR</a></li>
+          <li class="nav-item"><a href="#pricing" class="nav-link">Plans</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="#contact" class="btn-outline" style="padding:10px 18px;font-size:13px;">Login</a>
+          <a href="#contact" class="btn-primary" style="padding:10px 18px;font-size:13px;">Get Started Free →</a>
+        </div>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">🏢</div>
+        <span>MAAS <span class="logo-gold">HR</span></span>
+      </a>
+      <button class="close" id="closeMenu">✕</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="#" class="mobile-nav-link">Home</a>
+      <a href="#modules" class="mobile-nav-link" onclick="document.getElementById('mobileMenu').classList.remove('open')">HR Platform</a>
+      <div class="mobile-modules">
+        <div class="mobile-module"><strong>Core HR</strong><span>People operations</span></div>
+        <div class="mobile-module"><strong>Payroll</strong><span>Pay, benefits, taxes</span></div>
+        <div class="mobile-module"><strong>Leave & Time</strong><span>Attendance module</span></div>
+        <div class="mobile-module"><strong>Performance</strong><span>Review system</span></div>
+        <div class="mobile-module"><strong>Goals & KPIs</strong><span>Target tracking</span></div>
+        <div class="mobile-module"><strong>LMS</strong><span>Learning courses</span></div>
+      </div>
+      <a href="#why" class="mobile-nav-link" onclick="document.getElementById('mobileMenu').classList.remove('open')">Why MAAS HR</a>
+      <a href="#pricing" class="mobile-nav-link" onclick="document.getElementById('mobileMenu').classList.remove('open')">Plans</a>
+      <a href="#contact" class="mobile-nav-link" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
+    </div>
+    <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;" onclick="document.getElementById('mobileMenu').classList.remove('open')">Get Started Free →</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-left animate">
+          <div class="hero-badge">
+            <span class="badge">🌍 Gulf's Trusted HR Platform</span>
+          </div>
+          <h1 class="hero-title">
+            See how MAAS HR can make your<br>
+            <span class="accent">HR Easy</span>
+          </h1>
+          <p class="hero-sub">
+            We'll show you why leading Gulf companies rely on MAAS HR for people operations — boosting performance, productivity, and compliance while reducing costs.
+          </p>
+          <ul style="margin-bottom:36px;display:flex;flex-direction:column;gap:10px;">
+            <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:15px;"><span style="color:#22C55E;font-size:18px;">✔</span> Employee Records and History</li>
+            <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:15px;"><span style="color:#22C55E;font-size:18px;">✔</span> Leave and Time Management</li>
+            <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:15px;"><span style="color:#22C55E;font-size:18px;">✔</span> Payroll, Taxes & Compliance</li>
+            <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:15px;"><span style="color:#22C55E;font-size:18px;">✔</span> Goals and KPIs Tracking</li>
+            <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:15px;"><span style="color:#22C55E;font-size:18px;">✔</span> Performance Reviews & LMS</li>
+            <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:15px;"><span style="color:#22C55E;font-size:18px;">✔</span> Modern Mobile App</li>
+          </ul>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn-primary">Get Started Free →</a>
+            <a href="#modules" class="btn-outline" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8);">See All Features</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>500+</strong><span>COMPANIES</span></div>
+            <div class="hero-stat"><strong>50K+</strong><span>EMPLOYEES MANAGED</span></div>
+            <div class="hero-stat"><strong>6+</strong><span>GULF COUNTRIES</span></div>
+          </div>
+        </div>
+
+        <div class="hero-right animate delay-3">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div class="hch-dots">
+                <span class="d1"></span><span class="d2"></span><span class="d3"></span>
+              </div>
+              <span class="hch-title">MAAS HR Dashboard</span>
+            </div>
+            <div class="dashboard-preview">
+              <div class="dp-stat"><div class="label">Employees</div><div class="value">248</div><div class="change">+12 this month</div></div>
+              <div class="dp-stat"><div class="label">On Leave</div><div class="value">14</div><div class="change neg">Active today</div></div>
+              <div class="dp-stat"><div class="label">Payroll</div><div class="value">AED</div><div class="change">Processed ✓</div></div>
+            </div>
+            <div class="dp-bar-section">
+              <div class="dp-bar-label"><span>Performance Score</span><span>87%</span></div>
+              <div class="dp-bar-track"><div class="dp-bar-fill" style="width:87%"></div></div>
+            </div>
+            <div class="dp-bar-section">
+              <div class="dp-bar-label"><span>Attendance Rate</span><span>94%</span></div>
+              <div class="dp-bar-track"><div class="dp-bar-fill" style="width:94%"></div></div>
+            </div>
+            <div class="dp-modules">
+              <div class="dp-mod">👥<p>Core HR</p></div>
+              <div class="dp-mod">💰<p>Payroll</p></div>
+              <div class="dp-mod">📅<p>Leave</p></div>
+              <div class="dp-mod">📈<p>KPIs</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUSTED BY -->
+  <section class="trust">
+    <div class="container">
+      <p class="trust-label">Trusted by leading Gulf companies</p>
+      <div class="trust-logos">
+        <span class="trust-logo">AlFardan Group</span>
+        <span class="trust-logo">Emirates Logistics</span>
+        <span class="trust-logo">Gulf Manpower</span>
+        <span class="trust-logo">Dubaix Corp</span>
+        <span class="trust-logo">AbuDhabi Works</span>
+        <span class="trust-logo">NepEx Gulf</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES / FEATURES -->
+  <section class="section" id="modules">
+    <div class="container">
+      <div class="features-header animate">
+        <span class="badge">Complete HR Suite</span>
+        <h2 class="section-title" style="margin-top:16px;">Everything your HR team needs</h2>
+        <p class="section-sub">From hiring to retiring — manage your entire workforce lifecycle in one powerful platform built for Gulf businesses.</p>
+      </div>
+      <div class="modules-grid">
+        <div class="module-card animate delay-1">
+          <div class="module-icon" style="background:#EFF6FF;">👥</div>
+          <h3>Human Resources (Core HR)</h3>
+          <p>Complete employee records, org charts, document management, and self-service portal for all HR operations.</p>
+        </div>
+        <div class="module-card animate delay-2">
+          <div class="module-icon" style="background:#FEF9C3;">💰</div>
+          <h3>Payroll Management</h3>
+          <p>Accurate payroll with WPS compliance, benefits, allowances, deductions, and automated tax calculations for UAE/Gulf.</p>
+        </div>
+        <div class="module-card animate delay-3">
+          <div class="module-icon" style="background:#F0FDF4;">📅</div>
+          <h3>Leave and Time</h3>
+          <p>Streamlined leave requests, approvals, balance tracking, and biometric attendance integration.</p>
+        </div>
+        <div class="module-card animate delay-1">
+          <div class="module-icon" style="background:#FFF7ED;">📈</div>
+          <h3>Performance Management</h3>
+          <p>Set goals, conduct reviews, collect 360° feedback, and track employee performance across cycles.</p>
+        </div>
+        <div class="module-card animate delay-2">
+          <div class="module-icon" style="background:#FDF4FF;">🎯</div>
+          <h3>Goals and KPIs</h3>
+          <p>Align individual goals with company objectives using OKR frameworks and real-time target tracking dashboards.</p>
+        </div>
+        <div class="module-card animate delay-3">
+          <div class="module-icon" style="background:#ECFDF5;">🎓</div>
+          <h3>Learning Management System</h3>
+          <p>Create and assign training courses, track completions, issue certificates, and measure learning outcomes.</p>
+        </div>
+        <div class="module-card animate delay-1">
+          <div class="module-icon" style="background:#EFF6FF;">✈️</div>
+          <h3>Travel Management</h3>
+          <p>Manage official travel requests, advances, per diems, and expense settlements with full approval workflows.</p>
+        </div>
+        <div class="module-card animate delay-2">
+          <div class="module-icon" style="background:#FFF1F2;">🕐</div>
+          <h3>Project and Timesheet</h3>
+          <p>Track billable hours, project assignments, and generate detailed work-time reports by project or team.</p>
+        </div>
+        <div class="module-card animate delay-3">
+          <div class="module-icon" style="background:#F0FDF4;">✅</div>
+          <h3>Tasks Management</h3>
+          <p>Assign, track, and complete tasks across teams with deadlines, priorities, and progress reporting.</p>
+        </div>
+        <div class="module-card animate delay-1">
+          <div class="module-icon" style="background:#FEF9C3;">❤️</div>
+          <h3>Employee Engagement</h3>
+          <p>Run pulse surveys, 1-on-1s, recognition programs, and feedback loops that boost morale and retention.</p>
+        </div>
+        <div class="module-card animate delay-2">
+          <div class="module-icon" style="background:#FFF7ED;">🗓️</div>
+          <h3>Shift Schedule</h3>
+          <p>Design and publish shift rosters, manage rotations, and handle last-minute swap requests with ease.</p>
+        </div>
+        <div class="module-card animate delay-3" style="background:var(--navy);border-color:var(--navy);">
+          <div class="module-icon" style="background:rgba(255,255,255,.1);">📱</div>
+          <h3 style="color:var(--white);">Modern Mobile App</h3>
+          <p style="color:rgba(255,255,255,.6);">Full-featured iOS & Android app — employees can request leave, view payslips, and check tasks on the go.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section section-alt" id="why">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-visual animate">
+          <div class="why-visual-title">Why MAAS HR wins</div>
+          <div class="checklist-item">
+            <div class="ci-icon" style="background:rgba(37,99,235,.15);">🏛️</div>
+            <div class="ci-text"><strong>Gulf-First Compliance</strong><span>UAE Labor Law, WPS, MOL regulations built in</span></div>
+          </div>
+          <div class="checklist-item">
+            <div class="ci-icon" style="background:rgba(201,151,58,.15);">⚡</div>
+            <div class="ci-text"><strong>Setup in 24 Hours</strong><span>Go live faster than any local alternative</span></div>
+          </div>
+          <div class="checklist-item">
+            <div class="ci-icon" style="background:rgba(34,197,94,.15);">🔒</div>
+            <div class="ci-text"><strong>Data Security</strong><span>ISO 27001-grade encryption, UAE data residency</span></div>
+          </div>
+          <div class="checklist-item">
+            <div class="ci-icon" style="background:rgba(220,38,38,.15);">🌐</div>
+            <div class="ci-text"><strong>Multi-Language</strong><span>English, Arabic, Nepali, Tagalog & more</span></div>
+          </div>
+          <div class="checklist-item">
+            <div class="ci-icon" style="background:rgba(201,151,58,.15);">🤝</div>
+            <div class="ci-text"><strong>Dedicated Support</strong><span>Gulf-based account managers, 24/7 helpdesk</span></div>
+          </div>
+        </div>
+        <div class="why-content animate delay-2">
+          <span class="badge">Why MAAS HR</span>
+          <h2 class="section-title">Built for Gulf businesses, by Gulf HR experts</h2>
+          <p class="section-sub">Most HR software is built for Western markets and bolted onto Gulf regulations. MAAS HR is different — every feature is designed with UAE and GCC compliance at its core.</p>
+          <div class="why-points">
+            <div class="why-point">
+              <div class="wp-num">01</div>
+              <div class="wp-text">
+                <strong>Foreign Worker Management</strong>
+                <p>Track visa status, work permits, medical insurance, and passport custody — critical for Gulf workforce management.</p>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="wp-num">02</div>
+              <div class="wp-text">
+                <strong>WPS-Ready Payroll</strong>
+                <p>Generate Wage Protection System files automatically. Stay compliant with MOHRE regulations without manual effort.</p>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="wp-num">03</div>
+              <div class="wp-text">
+                <strong>End of Service Gratuity (EOSB)</strong>
+                <p>Automated EOSB calculations as per UAE Labour Law Article 51 — zero calculation errors, every time.</p>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="wp-num">04</div>
+              <div class="wp-text">
+                <strong>Expat-Friendly Self Service</strong>
+                <p>Employees from 50+ nationalities can access payslips, HR documents, and requests in their preferred language.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="pricing-header animate">
+        <span class="badge">Simple Pricing</span>
+        <h2 class="section-title" style="margin-top:16px;">Transparent plans for every business</h2>
+        <p class="section-sub">No hidden fees. No long-term lock-in. Scale as your team grows.</p>
+      </div>
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <div class="pricing-card animate delay-1">
+          <h3>Starter</h3>
+          <p class="plan-desc">Perfect for small businesses getting started with HR</p>
+          <div class="price">
+            <span class="currency">AED</span>
+            <span class="amount">299</span>
+            <span class="price-period">/month</span>
+          </div>
+          <p class="price-note">Up to 25 employees · Billed annually</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li class="pf-item"><span class="check">✓</span> Core HR & Employee Records</li>
+            <li class="pf-item"><span class="check">✓</span> Leave & Attendance Management</li>
+            <li class="pf-item"><span class="check">✓</span> Basic Payroll (WPS Ready)</li>
+            <li class="pf-item"><span class="check">✓</span> Employee Self-Service Portal</li>
+            <li class="pf-item"><span class="check">✓</span> Mobile App Access</li>
+            <li class="pf-item"><span class="check">✓</span> Email Support</li>
+          </ul>
+          <a href="#contact" class="btn-outline">Get Started →</a>
+        </div>
+
+        <!-- Growth (Featured) -->
+        <div class="pricing-card featured animate delay-2">
+          <span class="plan-badge">Most Popular</span>
+          <h3>Growth</h3>
+          <p class="plan-desc">The complete HR suite for growing Gulf businesses</p>
+          <div class="price">
+            <span class="currency">AED</span>
+            <span class="amount">799</span>
+            <span class="price-period">/month</span>
+          </div>
+          <p class="price-note">Up to 100 employees · Billed annually</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li class="pf-item"><span class="check">✓</span> Everything in Starter</li>
+            <li class="pf-item"><span class="check">✓</span> Performance Management</li>
+            <li class="pf-item"><span class="check">✓</span> Goals & KPI Tracking</li>
+            <li class="pf-item"><span class="check">✓</span> Learning Management System</li>
+            <li class="pf-item"><span class="check">✓</span> Travel & Expense Management</li>
+            <li class="pf-item"><span class="check">✓</span> Shift Scheduling & Roster</li>
+            <li class="pf-item"><span class="check">✓</span> EOSB Auto-Calculation</li>
+            <li class="pf-item"><span class="check">✓</span> Dedicated Account Manager</li>
+          </ul>
+          <a href="#contact" class="btn-primary">Get Started →</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card animate delay-3">
+          <h3>Enterprise</h3>
+          <p class="plan-desc">Custom solution for large organizations & groups</p>
+          <div class="price">
+            <span class="amount" style="font-size:32px;">Custom</span>
+          </div>
+          <p class="price-note">Unlimited employees · Negotiated terms</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li class="pf-item"><span class="check">✓</span> Everything in Growth</li>
+            <li class="pf-item"><span class="check">✓</span> Multi-Company / Multi-Branch</li>
+            <li class="pf-item"><span class="check">✓</span> API & ERP Integrations</li>
+            <li class="pf-item"><span class="check">✓</span> Custom Reporting & Analytics</li>
+            <li class="pf-item"><span class="check">✓</span> White-Label Option</li>
+            <li class="pf-item"><span class="check">✓</span> On-Site Training & Setup</li>
+            <li class="pf-item"><span class="check">✓</span> SLA-backed 24/7 Support</li>
+          </ul>
+          <a href="#contact" class="btn-primary">Contact Sales →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="testi-header animate">
+        <span class="badge">Customer Stories</span>
+        <h2 class="section-title" style="margin-top:16px;">Loved by Gulf HR teams</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card animate delay-1">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"MAAS HR saved us hours every payroll cycle. The WPS export is flawless and the support team genuinely understands UAE labor law."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar">AK</div>
+            <div><strong>Ahmed Al-Kaabi</strong><span>HR Director, Dubai Logistics Co.</span></div>
+          </div>
+        </div>
+        <div class="testi-card animate delay-2">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"Managing 200+ expat workers across 3 nationalities used to be a nightmare. With MAAS HR, visa tracking and document management is effortless."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar">SM</div>
+            <div><strong>Sunita Maharjan</strong><span>People Manager, Gulf Manpower Solutions</span></div>
+          </div>
+        </div>
+        <div class="testi-card animate delay-3">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"The EOSB auto-calculation feature alone was worth the switch. We no longer fear audit season — everything is documented and accurate."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar">RA</div>
+            <div><strong>Rania Al-Farsi</strong><span>Finance & HR Head, Abu Dhabi Retail Group</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info animate">
+          <span class="badge">Get In Touch</span>
+          <h2 class="section-title">Let's make your HR easy</h2>
+          <p class="section-sub">Book a free demo or ask us anything. Our Gulf-based HR consultants are ready to help you find the right solution.</p>
+          <div class="contact-details">
+            <div class="cd-item">
+              <div class="cd-icon">📍</div>
+              <div><strong>Office</strong><p>Dubai, United Arab Emirates</p></div>
+            </div>
+            <div class="cd-item">
+              <div class="cd-icon">📞</div>
+              <div><strong>Phone / WhatsApp</strong><p>+971 XX XXX XXXX</p></div>
+            </div>
+            <div class="cd-item">
+              <div class="cd-icon">📧</div>
+              <div><strong>Email</strong><p>info@maashrconsultancy.com</p></div>
+            </div>
+            <div class="cd-item">
+              <div class="cd-icon">🕐</div>
+              <div><strong>Working Hours</strong><p>Sun–Thu, 9:00 AM – 6:00 PM GST</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap animate delay-2">
+          <h3 class="form-title">Book a Free Demo</h3>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" placeholder="Ahmed" required />
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" placeholder="Al-Rashid" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Work Email *</label>
+              <input type="email" placeholder="ahmed@company.com" required />
+            </div>
+            <div class="form-group">
+              <label>Company or Organization Name *</label>
+              <input type="text" placeholder="Your Company LLC" required />
+            </div>
+            <div class="form-group">
+              <label>No. of Employees in your Organization *</label>
+              <select required>
+                <option value="">Select range...</option>
+                <option>1 – 10</option>
+                <option>11 – 50</option>
+                <option>51 – 100</option>
+                <option>101 – 500</option>
+                <option>500+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <select>
+                <option>United Arab Emirates</option>
+                <option>Saudi Arabia</option>
+                <option>Qatar</option>
+                <option>Kuwait</option>
+                <option>Bahrain</option>
+                <option>Oman</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Your Message</label>
+              <textarea placeholder="Tell us about your HR challenges or what you'd like to see in the demo..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary form-submit">Send Message →</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            ✅ Thank you! We'll reach out within 24 hours to schedule your free demo.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Ready to simplify your HR?</h2>
+      <p>Join 500+ Gulf companies already using MAAS HR. Start free, no credit card needed.</p>
+      <div class="cta-btns">
+        <a href="#contact" class="btn-white">Start Free Demo</a>
+        <a href="#modules" class="btn-outline" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8);">Explore All Modules</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom:14px;">
+            <div class="logo-icon">🏢</div>
+            <span style="color:var(--white);">MAAS <span class="logo-gold">HR</span></span>
+          </div>
+          <p>Gulf's most trusted HR platform — built for UAE, Saudi, Qatar & GCC businesses managing local and expat workforces.</p>
+          <div class="social-links" style="margin-top:20px;">
+            <a href="#" class="social-link">in</a>
+            <a href="#" class="social-link">tw</a>
+            <a href="#" class="social-link">fb</a>
+            <a href="#" class="social-link">wa</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#modules">Core HR</a></li>
+            <li><a href="#modules">Payroll</a></li>
+            <li><a href="#modules">Leave & Time</a></li>
+            <li><a href="#modules">Performance</a></li>
+            <li><a href="#modules">Goals & KPIs</a></li>
+            <li><a href="#modules">LMS</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#why">Why MAAS HR</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Data Security</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 MAAS HR Consultancy. All rights reserved.</span>
+        <span>Made with ❤️ for the Gulf | <a href="mailto:info@maashrconsultancy.com">info@maashrconsultancy.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger menu
+    document.getElementById('hamburgerBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    document.getElementById('closeMenu').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    // Form submission
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      form.style.display = 'none';
+      success.style.display = 'block';
+    }
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
